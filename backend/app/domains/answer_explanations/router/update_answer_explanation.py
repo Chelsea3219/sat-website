@@ -33,43 +33,25 @@ def save_answer_explanation(
 ):
     now = datetime.now(timezone.utc)
 
-    silver_columns = {
-        c.key for c in SilverHintsAnswerExplanations.__table__.columns
-    }
+    silver_columns = {c.key for c in SilverHintsAnswerExplanations.__table__.columns}
 
     num_added = 0
     num_updated = 0
 
-    excluded_fields = { "question_id", "answer_id", "status",
-        "created_at",
-        "updated_at",
-    }
+    excluded_fields = { "question_id", "answer_id", "status", "created_at","updated_at"}
 
     with handle_db_errors(db, "saving answer explanations"):
 
         for ex in explanations:
 
-            data = ex.model_dump(
-                mode="json",
-                exclude=excluded_fields
-            )
+            data = ex.model_dump( mode="json", exclude=excluded_fields )
 
-            data = {
-                k: v for k, v in data.items()
-                if k in silver_columns
-            }
+            data = { k: v for k, v in data.items() if k in silver_columns }
 
             # Look up by question_id, not the model's primary key
-            existing = (
-                db.query(SilverHintsAnswerExplanations)
-                .filter(
-                    SilverHintsAnswerExplanations.question_id == ex.question_id
-                )
-                .first()
-            )
+            existing = ( db.query(SilverHintsAnswerExplanations).filter(SilverHintsAnswerExplanations.question_id == ex.question_id).first() )
 
             if existing is None:
-
                 silver = SilverHintsAnswerExplanations(
                     question_id=ex.question_id,
                     **data,
@@ -80,24 +62,17 @@ def save_answer_explanation(
 
                 db.add(silver)
                 num_added += 1
-
             else:
-
                 updated = False
-
                 for key, value in data.items():
                     if getattr(existing, key) != value:
                         setattr(existing, key, value)
                         updated = True
-
                 if updated:
                     existing.updated_at = now
                     num_updated += 1
-
         db.commit()
-
     return {
         "added": num_added,
         "updated": num_updated
     }
-
