@@ -51,8 +51,14 @@ class Config:
         self.STRIPE_THREE_SESSIONS: str = os.getenv("STRIPE_THREE_SESSIONS", "")
         self.STRIPE_FIVE_SESSIONS: str = os.getenv("STRIPE_FIVE_SESSIONS", "")
 
-        # EMAIL CORRESPONDENCES
+        # EMAIL and SMS CORRESPONDENCES
         self.RESEND_API_KEY: str = os.getenv("RESEND_API_KEY", "")
+        self.RESEND_FROM_EMAIL: str = os.getenv("RESEND_FROM_EMAIL", "")
+        self.SUPPORT_EMAIL: str = os.getenv("SUPPORT_EMAIL", "")
+        self.TWILIO_ACCOUNT_SID: str = os.getenv("TWILIO_ACCOUNT_SID", "")
+        self.TWILIO_AUTH_TOKEN: str = os.getenv("TWILIO_AUTH_TOKEN", "")
+        self.TWILIO_PHONE_NUMBER: str = os.getenv("TWILIO_PHONE_NUMBER", "")
+        self.TWILIO_MESSAGING_SERVICE_SID: str = os.getenv("TWILIO_MESSAGING_SERVICE_SID", "")
 
         # CLERK 
         self.GUEST_CLERK_ID: str = os.getenv("GUEST_CLERK_ID", "")
@@ -65,6 +71,8 @@ class Config:
 
         # NGROK 
         self.NGROK_AUTHTOKEN: str = os.getenv("NGROK_AUTHTOKEN", "")
+
+        self.CALCOM_SECRET: str = os.getenv("CALCOM_SECRET", "")
 
 
 # Single instance to import everywhere
