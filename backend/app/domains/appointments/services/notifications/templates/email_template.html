@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | PrepForward</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f4f8; font-family:Arial, sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:30px 10px; background-color:#f4f4f8;">
+
+    <tr>
+        <td align="center">
+
+            <table width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border-radius:12px; overflow:hidden;">
+
+                <!-- Header -->
+                <tr>
+                    <td align="center" style="background:#6256E3; padding:25px;">
+                        <h1 style="color:#ffffff; margin:0; font-size:30px;">
+                            PrepForward
+                        </h1>
+                        <p style="color:#ffffff; font-size:13px; font-weight:700; letter-spacing:1px; margin:8px 0 0;">
+                            SMARTER PRACTICE, BETTER SCORES.
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- Main Content -->
+                <tr>
+                    <td style="padding:35px 30px;">
+
+                        <h2 style="color:#f97316; text-align:center; margin-top:0;">
+                            {{ title }}
+                        </h2>
+
+                        <p style="color:#555555">Hi {{ student_name }},</p>
+
+                        <p style="color:#555555; line-height:1.6;">
+                            {{ message }}
+                        </p>
+
+                        <!-- Booking Details -->
+                        <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background:#F3F1FF; border-radius:8px;">
+
+                            <tr>
+                                <td colspan="2" style="padding:12px 22px 0;">
+                                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                        <tr>
+                                            <td style="padding:0 0 10px; border-bottom:1px solid #D6D6DE;">
+                                                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                                    <tr>
+                                                        <td align="left">
+                                                            <strong style="color:#27225B; font-weight:700;">
+                                                                Session Details
+                                                            </strong>
+                                                        </td>
+                                                        <td align="right">
+                                                            <span style="font-weight:600; color:{{ status_color }};">
+                                                                {{ status }}
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="color:#555555; font-weight:600">Date</td>
+                                <td>
+                                    <span style="font-weight:500; color:#333333">{{ session_date }}</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="color:#555555;font-weight:600">Time</td>
+                                <td>
+                                    <span style="font-weight:500; color:#333333">{{ session_time }} {{ timezone }}</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="color:#555555; font-weight:600">Duration</td>
+                                <td>
+                                    <span style="font-weight:500; color:#333333">{{ duration }} min</span>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <!-- Previous Appointment (Rescheduling Only) -->
+                        {% if old_session_date %}
+                        <table width="100%" cellpadding="12" cellspacing="0"  border="0" style="margin-top:15px; background:#F4F4F8; border-radius:8px;">
+
+                            <tr>
+                                <td colspan="2">
+                                    <strong style="color:#27225B;">
+                                        Previous Appointment
+                                    </strong>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Date</td>
+                                <td><strong>{{ old_session_date }}</strong></td>
+                            </tr>
+
+                            <tr>
+                                <td>Time</td>
+                                <td><strong>{{ old_session_time }} {{ timezone }}</strong></td>
+                            </tr>
+
+                        </table>
+                        {% endif %}
+
+                        <!-- Meeting Link (Reminders) -->
+                        {% if meeting_link %}
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td align="center" style="padding:25px 0;">
+                                    <a 
+                                        href="{{ meeting_link }}"
+                                        style="
+                                                background:#F59E0B; color:#27225B;
+                                                padding:14px 25px; border-radius:6px;
+                                                text-decoration:none; font-weight:bold;
+                                        ">
+                                        Join Tutoring Session
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                        {% else %}
+                        <!-- Dashboard Button -->
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td align="center" style="padding:25px 0;">
+                                    <a 
+                                        href="{{ dashboard_url }}"
+                                        style="
+                                                background:#6256E3; color:#ffffff;
+                                                padding:14px 25px; border-radius:6px;
+                                                text-decoration:none; font-weight:bold;
+                                        ">
+                                        View My Appointments
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                        {% endif %}
+
+                        <p style="color:#777777; font-size:13px; line-height:1.6;">
+                            Need help? Contact us at
+                            <a 
+                                href="mailto:{{ support_email }}"
+                                style="color:#6256E3;"
+                            >
+                                    {{ support_email }}
+                            </a>.
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                    <td align="center"
+                        style="background:#F4F4F8; padding:20px; color:#777777; font-size:12px;">
+
+                        © 2026 PrepForward. All rights reserved.
+
+                        <p style="margin-bottom:0;">
+                            Smarter Practice, Better Scores.
+                        </p>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
