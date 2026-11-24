@@ -58,18 +58,20 @@ def get_authenticated_clerk_id(
         logger.error(
             "Authenticated request has no usable Clerk subject."
         )
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid authentication token"
-        )
+        raise HTTPException( status_code=401, detail="Invalid authentication token" )
 
     return state.payload["sub"]
 
+    
 
 
 def get_clerk():
     return Clerk(bearer_auth=settings.CLERK_SECRET_KEY)
 
+
+def is_admin(state: RequestState) -> bool:
+    role = (state.payload or {}).get("role")
+    return role == "admin"
 
 
 def require_role(*allowed_roles: str):
@@ -82,4 +84,8 @@ def require_role(*allowed_roles: str):
         return state
     return _check
 
+
+# Check credentials for adminstrators and students 
 require_admin = require_role("admin")
+
+
