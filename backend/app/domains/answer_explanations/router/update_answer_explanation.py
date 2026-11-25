@@ -69,6 +69,7 @@ def save_answer_explanation(
                         setattr(existing, key, value)
                         updated = True
                 if updated:
+                    existing.status = "approved"
                     existing.updated_at = now
                     num_updated += 1
         db.commit()
