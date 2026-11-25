@@ -1,7 +1,7 @@
 import ProgressCard from "../progress/ProgressCard"
 import { Compass } from "lucide-react"
 import { SubtopicMastery } from "@/types/students"
-import {toTitleCase} from "@/utils/renderFormattedText"
+import {toTitleCase} from "@/utils/formatting/renderFormattedText"
 import Link from "next/link"
 
 

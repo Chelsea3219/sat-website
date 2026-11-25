@@ -2,7 +2,7 @@ import { Question} from "@/types/questions";
 import "@/css/tab-window.css"
 import "@/css/forms/form.css"
 import "@/css/input-answer.css"
-import {renderLatex} from "@/utils/latexHelpers";
+import {renderLatex} from "@/utils/formatting/latexHelpers";
 
 type AnswerState = "default" | "selected" | "correct" | "incorrect" 
 

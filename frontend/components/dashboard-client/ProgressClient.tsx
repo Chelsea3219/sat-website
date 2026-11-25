@@ -9,7 +9,7 @@ import TopicMasteryChart from "../progress/TopicMasteryChart"
 import ProgressHistogramChart from "../progress/ProgressHistogramChart"
 import useProgress from "@/hooks/dashboard/useProgress"
 import Link from "next/link"
-import { formatMinutes} from "@/utils/renderFormattedText"
+import { formatMinutes} from "@/utils/formatting/renderFormattedText"
 import DashboardCard from "../dashboard/DashboardCard"
 import "@/css/buttons.css"
 import { Calculator, BookOpen} from "lucide-react"
@@ -42,7 +42,7 @@ export default function ProgressClient() {
             <div className="flex flex-col gap-4 px-6 md:px-4 pb-4 min-h-[calc(100dvh-6rem)]">
 
                 {/* FIRST ROW : Student's Overall Performance and Consistency */}
-                <div className="flex flex-row  items-stretch w-full h-52 gap-4">
+                <div className="flex flex-row items-stretch w-full h-52 gap-4">
                     {/* Owl Animation */}
                     <div className="hidden md:block">
                         <DashboardCard 

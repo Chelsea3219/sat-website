@@ -3,7 +3,7 @@
 
 import { forwardRef} from "react";
 import 'katex/dist/katex.min.css'
-import { renderLatex, ensureDelimiters } from "@/utils/latexHelpers"
+import { renderLatex, ensureDelimiters } from "@/utils/formatting/latexHelpers"
 
 
 

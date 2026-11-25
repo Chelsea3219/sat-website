@@ -2,8 +2,8 @@
 import { PracticeGradedResponse } from "@/types/mastery-score"
 import { SubtopicMastery } from "@/types/students"
 import ProgressCircle from "@/components/ui/ProgressCircle"
-import { toTitleCase, normalizeText } from "@/utils/renderFormattedText"
-import { colorChange } from "@/utils/renderColor"
+import { toTitleCase, normalizeText } from "@/utils/formatting/renderFormattedText"
+import { colorChange } from "@/utils/formatting/renderColor"
 import {ArrowUp, ArrowDown, CircleCheck, CircleX, Clock} from "lucide-react"
 import { IconTargetArrow } from '@tabler/icons-react';
 

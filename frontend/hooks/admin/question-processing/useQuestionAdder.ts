@@ -5,7 +5,7 @@ import {useState} from "react";
 import type {IncomingSilverQuestions, ImageCategory, MCProps, UseFileUploaderReturn} from "@/types/question-processing";
 import {addQuestions, uploadQuestionImage} from "@/services/api.document-processing";
 import timeEstimate from "@/utils/admin/question-processing";
-import { ensureDelimiters } from "@/utils/latexHelpers";
+import { ensureDelimiters } from "@/utils/formatting/latexHelpers";
 
 
 {/* RESPONSIBILITIES

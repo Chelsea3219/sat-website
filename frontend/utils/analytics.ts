@@ -1,5 +1,5 @@
 import { ReadingTopicsMastery, MathTopicsMastery, MasteryScore } from "@/types/students";
-import { toTitleCase } from "./renderFormattedText";
+import { toTitleCase } from "./formatting/renderFormattedText";
 
 export function topicBreakdown(
     topicsMastery: ReadingTopicsMastery | MathTopicsMastery | undefined,

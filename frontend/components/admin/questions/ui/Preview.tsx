@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { IncomingSilverQuestions } from "@/types/question-processing"
-import {renderLatex} from "@/utils/latexHelpers";
+import {renderLatex} from "@/utils/formatting/latexHelpers";
 import ReadOnlyContent from "@/components/tab-window/helpers/ReadOnlyEditor";
 
 type PreviewProps = {

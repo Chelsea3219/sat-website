@@ -25,3 +25,13 @@ export const tierColorChange = (tier: string): string => {
         return `${base} bg-[#FCEFC7] text-[#7A5A00]`
     }
 }
+
+
+
+export const colorMap: Record<string, string> = {
+    CONFIRMED: "#6256e3",
+    RESCHEDULED: "#FFA500",
+    COMPLETED: "#16a34a",
+    CANCELLED: "#FF0000",
+    PENDING: "#FFA500"
+};

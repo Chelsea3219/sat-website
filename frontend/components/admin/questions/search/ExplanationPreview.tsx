@@ -1,5 +1,5 @@
 import { IncomingAnswerExplanations } from "@/types/answer-explanations"
-import { renderLatex } from "@/utils/latexHelpers"
+import { renderLatex } from "@/utils/formatting/latexHelpers"
 import ReadOnlyContent from "@/components/tab-window/helpers/ReadOnlyEditor"
 
 

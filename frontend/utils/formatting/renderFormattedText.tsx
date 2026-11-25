@@ -44,3 +44,33 @@ export function formatMinutes(totalSeconds: number, hasUnits: boolean): string {
 
 
 export const normalizeText = (s:string) => s.toLowerCase().replace(/-/g, " ").trim()
+
+
+export function formatPhoneNumber(phone?: string) {
+    if (!phone) return undefined;
+
+    const digits = phone.replace(/\D/g, "");
+
+    if (digits.length === 10) {
+        return `+1${digits}`;
+    }
+
+    if (digits.length === 11 && digits.startsWith("1")) {
+        return `+${digits}`;
+    }
+
+    return phone.startsWith("+") ? phone : undefined;
+}
+
+
+export function formatShortName(fullName?: string | null): string {
+    if (!fullName) return "";
+
+    const parts = fullName.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0];
+
+    const firstName = parts[0];
+    const lastInitial = parts[parts.length - 1].charAt(0).toUpperCase();
+
+    return `${firstName} ${lastInitial}`;
+}

@@ -1,4 +1,4 @@
-import { toTitleCase } from "../renderFormattedText"
+import { toTitleCase } from "../formatting/renderFormattedText"
 
 // List of topics per section 
 export const readingTopics = ["information & ideas", "craft & structure", "expression of ideas", "standard english conventions"]

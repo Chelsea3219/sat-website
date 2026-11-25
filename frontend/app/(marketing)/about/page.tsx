@@ -1,7 +1,7 @@
 
 import { synposis } from "@/utils/marketing/about-synposis"
 import Image from "next/image"
-import {renderFormattedText} from "@/utils/renderFormattedText"
+import {renderFormattedText} from "@/utils/formatting/renderFormattedText"
 export default function Page() {
 
     return (

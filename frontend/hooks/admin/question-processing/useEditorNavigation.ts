@@ -6,7 +6,7 @@ import type {IncomingSilverQuestions, AnyQuestion} from "@/types/question-proces
 import {updateRawQuestions} from "@/services/api.document-processing";
 import { validateEditorForm } from "@/utils/admin/question-processing";
 import timeEstimate from "@/utils/admin/question-processing"
-import { wrapSigma } from "@/utils/latexHelpers";
+import { wrapSigma } from "@/utils/formatting/latexHelpers";
 import { useAuthedFetch } from "@/lib/fetchWithFreshToken";
 
 type Props = {

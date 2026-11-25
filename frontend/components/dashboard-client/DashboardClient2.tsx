@@ -7,7 +7,7 @@ import "@/css/animation.css"
 import GlowButton from "../ui/buttons/GlowButton"
 import TopicMasteryChart from "../progress/TopicMasteryChart"
 import { Target, ChartColumnIncreasing, BookOpen, Calculator, Clock, Calendar, ArrowBigRight} from "lucide-react"
-import { toTitleCase } from "@/utils/renderFormattedText"
+import { toTitleCase } from "@/utils/formatting/renderFormattedText"
 import WeaknessCard from "../progress/WeaknessCard"
 
 

@@ -5,7 +5,7 @@ import Link from "next/link"
 import {PracticeQuestionTabProps} from "@/types/questions"
 import { SessionProgress, SubtopicMastery} from "@/types/students";
 import { PracticeGradedResponse } from "@/types/mastery-score";
-import ReadingQuestionTab from "../ReadingQuestionTab";
+import ReadingQuestionTab from "../../tab-window/ReadingQuestionTab";
 import MathPracticeTab from "./MathPracticeTab";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 //import {ArrowUp, ArrowDown} from "lucide-react"

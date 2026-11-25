@@ -3,7 +3,7 @@
 import { useState } from "react";
 import LaTexInput from "@/components/admin/questions/ui/LaTexInput";
 import SnippetButtons from "@/components/admin/questions/ui/SnippetButtons";
-import {wrapSigma, unwrapSigma} from "@/utils/latexHelpers";
+import {wrapSigma, unwrapSigma} from "@/utils/formatting/latexHelpers";
 import type { MCProps } from "@/types/question-processing";
 
 

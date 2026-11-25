@@ -2,7 +2,7 @@ import ReadOnlyContent from "@/components/tab-window/helpers/ReadOnlyEditor"
 import 'katex/dist/katex.min.css'
 import { IncomingSilverQuestions } from "@/types/question-processing";
 import Image from "next/image";
-import {renderLatex} from "@/utils/latexHelpers"
+import {renderLatex} from "@/utils/formatting/latexHelpers"
 import { IncomingAnswerExplanations } from "@/types/answer-explanations";
 
 type PreviewProps = {

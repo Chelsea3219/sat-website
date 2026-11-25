@@ -2,7 +2,7 @@ import {QuizQuestionTabProps} from "@/types/questions"
 import ReadOnlyContent from "./helpers/ReadOnlyEditor"
 import katex from 'katex'; 
 import 'katex/dist/katex.min.css'
-import { formatLatex } from "@/utils/latexHelpers";
+import { formatLatex } from "@/utils/formatting/latexHelpers";
 import InputAnswer from "./helpers/InputAnswer";
 import Image from "next/image";
 import HorizontalLoadingAnimation from "../ui/loading-animation/HorizontalLoadingAnimation";
