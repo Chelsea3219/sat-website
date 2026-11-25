@@ -1,15 +1,11 @@
+import PracticeHomepage from "@/components/dashboard-client/PracticeHomepage"
 
 
 export default function Page() {
 
-
     return (
-        <>
-            <div className="">
-                Progress/ To Do List / Subtopic Mastery ?
-                <p>To Do List</p>
-                <p>Schedule or Purchase Sessions </p>
-            </div>
-        </>
+        <div className="">
+            <PracticeHomepage/>
+        </div>
     )
 }

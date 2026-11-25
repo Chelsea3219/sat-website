@@ -1,25 +1,23 @@
-.calendarDay {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem; /* Slightly smaller than 3rem to fit a 7-column grid layout */
-    height: 2rem;
-    border-radius: 50%;
-    font-weight: 600;
-    font-size: 0.875rem;
-    transition: all 0.2s ease;
+.eventBooked {
+    background-color: #6256e3 !important;
+    border-color: #6256e3 !important;
+    color: white !important;
 }
 
-/* Style for logged in days: Circle with border, matching your design */
-.loggedDay {
-    background-color: transparent;
-    border: 3px solid var(--color-primary); /* Orange outline */
-    color: var(--color-primary);
+.eventRescheduled {
+    background-color: #f59e0b !important;
+    border-color: #f59e0b !important;
+    color: white !important;
 }
 
-/* Style for ordinary days with no activity */
-.emptyDay {
-    background-color: transparent;
-    border: 2px solid transparent;
-    color: #6b7280; /* Neutral gray */
+.eventCompleted {
+    background-color: #16a34a !important;
+    border-color: #16a34a !important;
+    color: white !important;
+}
+
+.eventCancelled {
+    background-color: #9ca3af !important;
+    border-color: #9ca3af !important;
+    color: white !important;
 }
