@@ -1,7 +1,7 @@
-import type { StudentInfo } from "@/types/students"
+import type { StudentInfo, RegistrationForm} from "@/types/students"
 
 // Calls the API to register new users in the dataframe
-export async function registerUser(userInfo: StudentInfo) {
+export async function registerUser(userInfo: RegistrationForm) {
     const response = await fetch("api/register", {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},

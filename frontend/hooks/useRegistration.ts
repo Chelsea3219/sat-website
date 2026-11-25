@@ -1,37 +1,29 @@
 "use client"
 
-import type {StudentInfo} from "../types/students"
+import type { RegistrationForm } from "../types/students"
 import {useEffect, useState} from "react";
 import {useRouter} from "next/navigation";
 import {registerUser} from "@/services/api.register";
 import {useUserInformationContext} from "@/contexts/StudentInformationContext"
 
 
-
 export default function useRegistration() {
 
-    const emptyForm: StudentInfo = {
+    const emptyForm: RegistrationForm = {
+        time_zone: "", 
         school: "",
         state: "",
         grade_level: "",
-        original_score: {
-            original_score: 0,
-            reading_score: 0,
-            math_score:0
-        },
+        original_score: { original_score: 0, reading_score: 0, math_score:0 },
         dream_score: 0,
         test_date: "",
-        learning_targets: {
-            daily_goal: 0,
-            weekly_goal: 0
-        }, 
-
+        learning_targets: { daily_goal: 0, weekly_goal: 0 }, 
         referral:""
     }
 
     const {isProfileIncomplete, isLoaded, isSignedIn, isFetched, refresh} = useUserInformationContext()
 
-    const [form, setForm] = useState<StudentInfo>(emptyForm)
+    const [form, setForm] = useState<RegistrationForm>(emptyForm)
     const [error, setError] = useState("")
     const router = useRouter()
 
@@ -72,7 +64,7 @@ export default function useRegistration() {
         const missing: string[] = []
         const missingFields = ["grade_level", "dream_score", "test_date"]
         missingFields.forEach(i => {
-            if (!form[i as keyof StudentInfo]) missing.push(i)
+            if (!form[i as keyof RegistrationForm]) missing.push(i)
         })
         return missing
     }
@@ -106,8 +98,14 @@ export default function useRegistration() {
             return
         }
 
+        const updatedForm = {
+            ...form, 
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+
+        }
+
         try {
-            await registerUser({...form})
+            await registerUser(updatedForm)
             //console.log("registration response", response)
             await refresh()
             router.replace("/dashboard")

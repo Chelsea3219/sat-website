@@ -1,32 +1,30 @@
 // User Registration Information
-
-export type StudentInfo  = {
-    first_name?: string
-    last_name?: string
-
+export type RegistrationForm = {
     school: string
     state: string
     grade_level: string
+    time_zone: string
 
     original_score: OriginalScore
     dream_score: number
     test_date: string
-    learning_targets: {
-        daily_goal: number
-        weekly_goal: number
-    }
-
+    learning_targets: { daily_goal: number; weekly_goal: number }
     referral: string
+}
+
+
+export type StudentInfo  = RegistrationForm & {
+    first_name?: string
+    last_name?: string
+    email: string 
+    phone_number: string
+
     updated_at?: string 
-
 }
 
 
-export type OriginalScore = {
-    original_score: number
-    reading_score: number
-    math_score: number
-}
+export type OriginalScore = { original_score: number; reading_score: number; math_score: number }
+
 
 export type TestScores = {
     id: string 
@@ -38,11 +36,7 @@ export type TestScores = {
     created_at: string 
 }
 
-export type MasteryScore = {
-    max_score: number
-    raw_score: number
-    mastery_score: number
-}
+export type MasteryScore = { max_score: number; raw_score: number; mastery_score: number }
 
 export type ReadingTopicsMastery = {
     "craft & structure": MasteryScore
@@ -100,6 +94,14 @@ export type SubtopicMastery = {
     
 }
 
+export type StudentAccess = {
+    status: string 
+    can_book: boolean
+    credits_remaining: number
+    credits_reserved: number
+    days_remaining: number
+}
+
 export type IncomingStudentInformation = {
     student_info: StudentInfo
     question_stats: {
@@ -110,6 +112,7 @@ export type IncomingStudentInformation = {
     test_scores: TestScores
     quiz_analytics: QuizAnalytics[]
     subtopic_mastery: SubtopicMastery[]
+    student_access: StudentAccess
 }
 
 

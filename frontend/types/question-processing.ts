@@ -99,6 +99,6 @@ export type UseFileUploaderReturn = ReturnType<typeof useFileUploader>
 export type AnyQuestion = IncomingBronzeQuestions | IncomingSilverQuestions
 
 export type QuestionSearchResults = {
-    question: AnyQuestion 
+    question: AnyQuestion
     explanation: IncomingAnswerExplanations | null
 }
