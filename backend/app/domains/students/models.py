@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from app.core.database import Base
 from sqlalchemy import Column, DateTime, Integer, String, UUID, Date, Boolean, Text, func, ForeignKey
 from sqlalchemy.dialects.postgresql import JSONB
@@ -13,6 +14,8 @@ class BronzeUsers(Base):
     first_name = Column(String, nullable=True)
     last_name = Column(String, nullable=True)
     email = Column(String, nullable=True)
+    phone_number = Column(String, nullable=True)
+    timezone = Column(String, nullable=True)
 
     grade_level = Column(String, nullable=True)
     school = Column(String, nullable=True)
@@ -37,11 +40,14 @@ class SilverUsers(Base):
     role = Column(String)
     first_name = Column(String, nullable=True)
     last_name = Column(String, nullable=True)
+    timezone = Column(String, nullable=True)
 
     grade_level = Column(String, nullable=True)
     school = Column(String, nullable=True)
     state = Column(String, nullable=True)
     email = Column(String, nullable=True)
+    phone_number = Column(String, nullable=True)
+    preferred_communication = Column(String)
 
     original_score = Column(JSONB, nullable=True)
     dream_score = Column(Integer, nullable=True)
@@ -62,3 +68,6 @@ class TestScores(Base):
     test_date = Column(Date, nullable=True)
     type = Column(String, nullable=False)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+

@@ -17,6 +17,7 @@ class LearningTargets(BaseModel):
     weekly_goal: int
 
 
+# TODO add the phone_number and preferred_commincation to the bronze and silver user table
 # student base for bronze and silver users
 class StudentBase(BaseModel):
     first_name: Optional[str] = None
@@ -31,6 +32,7 @@ class StudentBase(BaseModel):
 
 
 class RegisterStudents(StudentBase):
+    timezone: str 
     referral: str
 
 
@@ -56,4 +58,3 @@ class IncomingStudentInformation(BaseModel):
     quiz_analytics: Optional[List[IncomingGoldAnalytics]] = None
     subtopic_mastery: Optional[List[IncomingGoldSubtopicMastery]] = None 
     
-

@@ -35,6 +35,7 @@ async def register_students(
     clerk_id = state.payload["sub"]
     now = datetime.now(UTC)
     common_fields = {
+        "timezone": payload.timezone, 
         "school" : payload.school,
         "state" : payload.state,
         "grade_level" : payload.grade_level,

@@ -29,5 +29,6 @@ class UserAccess(Base):
     record_id = Column(String)
     current_plan = Column(String)
     status = Column(String)
-    sessions_remaining = Column(Integer)
+    credits_remaining = Column(Integer)
+    credits_reserved = Column(Integer)
     current_plan_end = Column(DateTime(timezone=True), nullable=True)
