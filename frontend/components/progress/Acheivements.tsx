@@ -1,5 +1,5 @@
 import { Trophy, Square, SquareCheckBig } from "lucide-react"
-import { tierColorChange } from "@/utils/renderColor"
+import { tierColorChange } from "@/utils/formatting/renderColor"
 
 type AchievementsProps = {
     cardTitleStyle: string
