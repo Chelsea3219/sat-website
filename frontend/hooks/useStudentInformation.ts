@@ -41,10 +41,11 @@ export default function useStudentInformation (isLoaded:boolean, isSignedIn:bool
     const questionStats = studentInformation?.question_stats
     const quizAnalytics = studentInformation?.quiz_analytics
     const subtopicMastery = studentInformation?.subtopic_mastery
+    const studentAccess = studentInformation?.student_access
     const isProfileIncomplete = !!studentInfo && !studentInfo.learning_targets
 
     // TODO Redirect to pricing page if user's access has expired, redirected them to the pricing page or another page where they can extend their subscription
 
 
-    return {studentInfo, questionStats, quizAnalytics, testScores, subtopicMastery, isProfileIncomplete, isFetched, refresh}
+    return {studentInfo, questionStats, quizAnalytics, testScores, subtopicMastery, studentAccess, isProfileIncomplete, isFetched, refresh}
 }

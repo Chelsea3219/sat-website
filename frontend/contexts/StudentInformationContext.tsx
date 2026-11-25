@@ -2,16 +2,21 @@
 
 import { createContext, useContext, ReactNode } from "react"
 import useStudentInformation from "@/hooks/useStudentInformation";
-import { useAuth } from "@clerk/nextjs"
+import { useAuth, useUser } from "@clerk/nextjs"
 
 
 
 function useUserInformation() {
-    const {isLoaded, sessionId, isSignedIn} = useAuth();
+    const {isLoaded: isAuthLoaded, sessionId, isSignedIn} = useAuth();
+    const { isLoaded: isUserLoaded, user } = useUser()
+    const isLoaded = isAuthLoaded && isUserLoaded
+    
+    const role = user?.publicMetadata.role as string | undefined
+    const isAdmin = role === "admin"
 
     const studentInformation = useStudentInformation(isLoaded, isSignedIn)
 
-    return {...studentInformation, isLoaded, sessionId, isSignedIn}
+    return {...studentInformation, isLoaded, sessionId, isSignedIn, isAdmin}
 }
 
 type UserInformationContextType = ReturnType<typeof useUserInformation>
