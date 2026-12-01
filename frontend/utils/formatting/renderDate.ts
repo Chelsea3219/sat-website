@@ -1,6 +1,8 @@
-import { SessionInfo} from "@/types/appointments";
+import { SessionInfo, TimeSlotOption } from "@/types/appointments";
 import { addMinutes, parse, isValid, parseISO, add } from "date-fns";
-import { fromZonedTime } from "date-fns-tz";
+import { fromZonedTime, formatInTimeZone} from "date-fns-tz";
+
+
 
 export function getFourConsecutiveDays(selectedDate: string | Date) {
     const baseDate = new Date(selectedDate);
@@ -13,48 +15,19 @@ export function getFourConsecutiveDays(selectedDate: string | Date) {
 
 
 
-export function splitIntoIntervals( startTime: string, endTime: string, intervalMinutes: number = 15, includeEndTime: boolean = false ): string[] {
-
-    const toMinutes = (timeStr: string): number => {
-        const [hours, minutes] = timeStr.split(":").map(Number);
-        return hours * 60 + minutes;
-    };
-
-    const toTimeString = (totalMinutes: number): string => {
-        const hours24 = Math.floor(totalMinutes / 60);
-        const period = hours24 >= 12 && hours24 < 24 ? "PM" : "AM";
-        const hours12 = hours24 % 12 || 12;
-        const minutes = String(totalMinutes % 60).padStart(2, "0");
-        return `${hours12}:${minutes} ${period}`;
-    };
-
-    const start = toMinutes(startTime);
-    const end = toMinutes(endTime);
-    const intervals: string[] = [];
-
-    for (
-        let current = start;
-        includeEndTime ? current <= end : current < end;
-        current += intervalMinutes
-    ) {
-        intervals.push(toTimeString(current));
-    }
-
-    return intervals;
-}
-
-
-
 export const formatSessionInfoUTC = (sessionInfo: SessionInfo, timezone: string) => {
     const { date, start, duration } = sessionInfo;
 
     // Validate required values
-    if (!sessionInfo || !date || !start || !timezone || !duration) return 
+    if (!sessionInfo || !date || !start || !timezone || !duration) return
+    
+    // Normalize "14:30" or "14:30:00" to "14:30"
+    const normalizedStart = start.trim().slice(0, 5);
 
     // Combine date and start time
     const localStart = parse(
-        `${date} ${start}`,
-        "yyyy-MM-dd h:mm a",
+        `${date} ${normalizedStart}`,
+        "yyyy-MM-dd HH:mm",
         new Date()
     );
 
@@ -72,24 +45,51 @@ export const formatSessionInfoUTC = (sessionInfo: SessionInfo, timezone: string)
         start: startUTC.toISOString(),
         end: endUTC.toISOString(),
         duration,
+        meeting_link: sessionInfo.meeting_link
     };
 };
 
 
-export const determineEndString = (start: string, duration: number) => {
-    console.log("start", start)
+export const getLocalAvailableSlots = (
+    availableSlots: Record<string, string[]>,
+    timezone: string
+): Record<string, TimeSlotOption[]> => {
+    const grouped: Record<string, TimeSlotOption[]> = {};
 
-    const endTime = add(parseISO(start), {minutes: duration})
-    const endIso = endTime.toISOString()
-    console.log("end", endTime)
+    for (const [utcDate, utcTimes] of Object.entries(availableSlots ?? {})) {
+        if (!Array.isArray(utcTimes)) continue;
 
-    const minToHours: Record<number, number> = {
-        60: 1,
-        120: 2
+        for (const utcTime of utcTimes) {
+            const normalizedTime = utcTime.trim().slice(0, 5);
+            const parsedDate = new Date(`${utcDate.trim()}T${normalizedTime}:00Z`);
+            if (Number.isNaN(parsedDate.getTime())) continue;
+
+            const localDate = formatInTimeZone(parsedDate, timezone, "yyyy-MM-dd");
+            const value = formatInTimeZone(parsedDate, timezone, "HH:mm:ss");
+            const label = formatInTimeZone(parsedDate, timezone, "h:mm a");
+
+            if (!grouped[localDate]) grouped[localDate] = [];
+            grouped[localDate].push({ value, label });
+        }
     }
-    const hrs = minToHours[duration]
+
+    // Sort by 24-hour `value` so AM/PM times stay in true chronological order
+    for (const dateKey of Object.keys(grouped)) {
+        grouped[dateKey].sort((a, b) => a.value.localeCompare(b.value));
+    }
+
+    return grouped;
+};
 
 
-    return endIso
 
+export function parseTimestamp(raw: string): Date {
+    // 1. Replace space with 'T'
+    // 2. Append ':00' if the offset only has two digits (e.g. +00 -> +00:00)
+    const isoString = raw
+        .trim()
+        .replace(" ", "T")
+        .replace(/([+-]\d{2})$/, "$1:00");
+
+    return new Date(isoString);
 }
