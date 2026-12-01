@@ -2,6 +2,7 @@ import logging
 import pprint
 from datetime import datetime, UTC 
 from fastapi import APIRouter, HTTPException, Depends
+from sqlalchemy import and_
 from sqlalchemy.orm import Session
 
 from app.core.config import settings 
@@ -24,6 +25,7 @@ from app.domains.appointments.services.verify_event import verify_event
 from app.domains.appointments.services.notifications.sms_service import send_sms_message
 from app.domains.appointments.services.notifications.email_service import send_email
 
+
 setup_logging() 
 logger = logging.getLogger("full-calendar")
 router = APIRouter(prefix="/api/students/tutoring-sessions", tags=["appointments"])
@@ -39,7 +41,7 @@ def schedule_session(event_info: EventInformation, clerk_id: str = Depends(get_a
     start, end = datetime.fromisoformat(event_info.start), datetime.fromisoformat(event_info.end)
 
     # Validate the session
-    verify_event(start, end, now)
+    verify_event(start, end, now, db, clerk_id)
     event_credit = duration_to_session(event_info.duration)
 
     # Retrieve the user's information
@@ -57,6 +59,7 @@ def schedule_session(event_info: EventInformation, clerk_id: str = Depends(get_a
         existing = db.query(TutoringBookings).filter(TutoringBookings.booking_id == event_info.id).first()
         if existing:
             raise HTTPException(status_code=409, detail="Event already exists. ")
+
         booking_record = TutoringBookings(
             booking_id = event_info.id, 
             clerk_id = clerk_id, 
@@ -66,7 +69,9 @@ def schedule_session(event_info: EventInformation, clerk_id: str = Depends(get_a
             start_time= start, 
             end_time = end, 
             created_at = now, 
-            updated_at = None 
+            updated_at = None, 
+            meeting_provider = 'google_meet', 
+            meeting_status = 'NOT CREATED'
         )
         db.add(booking_record)
 
@@ -82,7 +87,15 @@ def schedule_session(event_info: EventInformation, clerk_id: str = Depends(get_a
         # TODO fix this when the brand has been reviewed and approved
         if user.preferred_communication == 'sms':
             results = send_sms_message(notification_type, full_name, event_info, user.phone_number)
-            sms_record = build_notification_record(results["sid"], clerk_id, user.preferred_communication, notification_type, event_info, results["status"])
+            sms_record = Notifications(
+                notification_id=results["sid"], 
+                booking_id=booking_record.booking_id, 
+                clerk_id=clerk_id, 
+                notification_type=notification_type, 
+                delivery_method="sms", 
+                scheduled_at=now, 
+                status=""
+            )
             db.add(Notifications(**sms_record))
 
         # 3. Send Email notification
@@ -107,12 +120,12 @@ def schedule_session(event_info: EventInformation, clerk_id: str = Depends(get_a
             db.add(email_record)        
     db.commit()
 
-
     return {
         "message": "Session pending confirmation.", 
         "booking_id": event_info.id, 
         "start_time": booking_record.start_time, 
         "status": booking_record.status, 
         "credits_reserved": event_credit, 
-        "available_credits": (available_credit - event_credit)
+        "available_credits": (available_credit - event_credit), 
+        "meeting_url": booking_record.meeting_link
     }
