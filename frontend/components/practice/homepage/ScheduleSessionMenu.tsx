@@ -1,10 +1,10 @@
-import { X, RotateCwFadingClock, CalendarSync, CheckCircle2, Hourglass} from "lucide-react";
-import { SessionInfo, SelectedDatesInfo, EventMethods, StatusProps} from "@/types/appointments";
-import { formatShortName } from "@/utils/formatting/renderFormattedText";
+import { X, RotateCwFadingClock, CalendarSync, CheckCircle2} from "lucide-react";
+import { SessionInfo, SelectedDatesInfo, EventMethods, StatusProps, TimeSlotOption} from "@/types/appointments";
 import SessionEditor from "./SessionEditor";
 import SessionView from "./SessionView";
+import SessionButtons from "./SessionButtons";
 import ErrorMessage from "@/components/ui/ErrorMessage";
-import { stat } from "fs";
+import { parseTimestamp } from "@/utils/formatting/renderDate";
 
 
 
@@ -12,7 +12,7 @@ type EventDetail = {
     isAdmin: boolean
     statusProps: StatusProps 
     selectedDatesInfo: SelectedDatesInfo[]
-    timeSlots: string[]
+    selectedDaySlots: TimeSlotOption[]
     sessionInfo: SessionInfo | null
     fieldChange: <K extends keyof SessionInfo>(field: K, value: SessionInfo[K]) => void 
     onClose: () => void 
@@ -25,7 +25,7 @@ const TITLE_STYLE = "text-[#0f1545] text-md font-semibold tracking-wide"
 
 
 export default function ScheduleSessionMenu({
-    isAdmin, timeSlots, selectedDatesInfo, sessionInfo, fieldChange, onClose, eventMethods, statusProps
+    isAdmin, selectedDaySlots, selectedDatesInfo, sessionInfo, fieldChange, onClose, eventMethods, statusProps
 }:EventDetail) {
     if (!sessionInfo) return 
 
@@ -36,6 +36,16 @@ export default function ScheduleSessionMenu({
         month: "short",
         day: "numeric",
     });
+
+    const formattedDate = eventMethods.apiResponse ? new Date(parseTimestamp(eventMethods.apiResponse.start_time)).toLocaleDateString("en-US", {
+        weekday: 'short',   // "Monday" (use 'short' for "Mon")
+        year: 'numeric',   // "2026"
+        month: 'long',     // "November" (use 'short' for "Nov" or '2-digit' for "11")
+        day: 'numeric',    // "30"
+        hour: 'numeric',   // "4"
+        minute: '2-digit', // "37"
+        hour12: true       // "PM" (set to false for 24-hour time)
+    }) : null 
 
     return (
         <div className="absolute right-2 top-20 z-50 w-80 max-h-[75vh]">
@@ -58,7 +68,7 @@ export default function ScheduleSessionMenu({
 
                     {eventMethods.apiResponse ? (
                         <div className="flex items-center justify-center flex-col-reverse space-x-2">
-                            <p className="text-center font-semibold text-lg">{new Date(eventMethods.apiResponse.start_time).toDateString()}</p>
+                            <p className="text-center font-semibold text-base text-gray-400">{formattedDate}</p>
                             {eventMethods.apiResponse.status === 'PENDING' ? (
                                 <RotateCwFadingClock className="w-10 h-10"/>
                             ) : eventMethods.apiResponse.status === 'CANCELLED' ? (
@@ -105,7 +115,7 @@ export default function ScheduleSessionMenu({
                             <SessionEditor
                                 sessionInfo={sessionInfo}
                                 selectedDatesInfo={selectedDatesInfo}
-                                timeSlots={timeSlots}
+                                selectedDaySlots={selectedDaySlots}
                                 fieldChange={fieldChange}
                                 menuMode={eventMethods.menuMode}
                             />
@@ -116,55 +126,8 @@ export default function ScheduleSessionMenu({
                         </>
                     )}
                 </div>
-                
 
-                {/* CANCEL OR CONFIRM THE SESSION */}
-                <div className="flex flex-col w-full px-3 py-3 border-t border-secondary bg-gray-50 gap-2">
-                    
-                    {/* CONFIRM OR CANCEL THE SESSION */}
-                    <div className="flex flex-row gap-2">
-                        <button
-                            type="button"
-                            onClick={eventMethods.handleConfirm}
-                            disabled={sessionInfo.status === 'CONFIRMED' || sessionInfo.status === 'CANCELLED'}
-                            className="w-full rounded-xl p-2 border border-green-600 text-green-600 hover:bg-green-50 font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
-                            >
-                            {statusProps.isConfirming ? 'Confirming' : 'Confirm'}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={
-                                eventMethods.menuMode === 'view' 
-                                    ? eventMethods.clickCancel 
-                                    : eventMethods.menuMode === 'cancel' 
-                                        ? eventMethods.handleCancel 
-                                        : eventMethods.handleClose
-                            }
-                            disabled={sessionInfo.status === 'CANCELLED'}
-                            className="w-full rounded-xl p-2 border border-red-600 text-red-600 hover:bg-red-50 font-semibold disabled:opacity-60 disabled:cursor-not-allowed"
-                        >
-                            {(statusProps.isCancelling && eventMethods.menuMode === 'cancel') ? 'Cancelling' : 'Cancel Session'}
-                        </button>
-                    </div>
-
-                    {/* RESCHEDULE THE SESSION */}
-                    <button
-                        type="button"
-                        onClick={eventMethods.menuMode ==='create' ? eventMethods.handleSchedule : eventMethods.menuMode === 'view' ? eventMethods.clickReschedule : eventMethods.handleUpdateSession}
-                        disabled={!sessionInfo?.date || !sessionInfo?.start || sessionInfo.status === "CANCELLED" || eventMethods.apiResponse !== null }
-                        className="w-full rounded-xl p-2 border bg-[#0f1545] text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                        {statusProps.isScheduling
-                            ? eventMethods.menuMode === 'create'
-                                ? 'Booking...'
-                                : 'Updating...'
-                            : eventMethods.menuMode === 'create'
-                                ? 'Book Session'
-                                : 'Reschedule'
-                        }
-                    </button>
-                </div>
-
+                <SessionButtons eventMethods={eventMethods} statusProps={statusProps} sessionInfo={sessionInfo}/>
             </div>
         </div>
     )

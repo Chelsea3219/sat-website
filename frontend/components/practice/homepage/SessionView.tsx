@@ -1,6 +1,7 @@
 import { formatShortName } from "@/utils/formatting/renderFormattedText";
 import { SessionInfo } from "@/types/appointments";
 import { colorMap } from "@/utils/formatting/renderColor";
+import Link from "next/link"
 
 
 type ViewProps  = {
@@ -38,10 +39,26 @@ export default function SessionView({sessionInfo, dateString, isAdmin}: ViewProp
                         <p className="text-sm">{sessionInfo.start.slice(0,5)} - {sessionInfo.end}</p>
                     </div>
 
-                    <div>
-                        <p>The session link will appear 4 hours before the start time.</p>
-                    </div>
+                    
                 </div>
+
+                {sessionInfo.status === 'CONFIRMED' 
+                    ? (
+                        <div className="w-full">
+                            <p className="text-sm">Session link will appear after you confirmed the upcoming session.</p>
+                                {sessionInfo.meeting_link && 
+                                    <Link
+                                        href={sessionInfo.meeting_link} target="_blank" rel="noopener noreferrer"
+                                        className="text-sm italic font-semibold text-primary hover:underline hover:text-accent transition-all"
+                                    >
+                                        {sessionInfo.meeting_link}
+                                    </Link>
+                                }
+                        </div>
+                    ) : ( sessionInfo.status === 'PENDING' || sessionInfo.status === 'RESCHEDULED') 
+                        ? <p className="text-sm">Confirm the session to see the session link.</p> 
+                        : <></>
+                }
             </div>
         </>
     )
