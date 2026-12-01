@@ -87,7 +87,7 @@ def send_email(
     email_content = render_email( "email_template.html", context )
     try:
         params: resend.Emails.SendParams = {
-            "from": settings.RESEND_FROM_EMAIL, #TODO change domain when no longer in testing
+            "from": settings.NOTFICATION_EMAIL,
             "to" : [to_email],
             "reply_to" : settings.SUPPORT_EMAIL,
             "subject" : title,
@@ -97,7 +97,7 @@ def send_email(
         sent = resend.Emails.send(params)
         email_id = sent["id"]
         status = "SUCCESS"
-        return {"email_id": email_id, "status": status, "detail": "Email was successfully sent"} 
+        return {"email_id": email_id, "status": status, "detail": "Email was successfully scheduled for sent."} 
     except Exception as e:
         status = "FAILURE"
         raise HTTPException(status_code=500, detail=str(e))
