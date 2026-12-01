@@ -40,7 +40,7 @@ async def upload_contact_form(payload:ContactUsForm, db: Session = Depends(get_d
     try:
         # Format HTML body
         content = f"""
-        <h3>New Contact Form Submission</h3>
+        <h3>Contact Form Submission</h3>
         <p><strong>Name:</strong> {escape(payload.full_name)}</p>
         <p><strong>Email:</strong> {escape(payload.email)}</p>
         <p><strong>Role:</strong> {escape(payload.role)}</p>
@@ -50,10 +50,10 @@ async def upload_contact_form(payload:ContactUsForm, db: Session = Depends(get_d
         """
 
         params: resend.Emails.SendParams = {
-            "from": "Contact Form <onboarding@resend.dev>", #TODO change domain when no longer in testing
-            "to" : ["cdzebaze@gmail.com"],
+            "from": "Contact Form <support@prepforwardlearning.com>",
+            "to" : settings.SUPPORT_EMAIL,
             "reply_to" : payload.email, 
-            "subject" : f"Contact Form : {payload.subject}",
+            "subject" : f"PrepFoward : {payload.subject}",
             "html": content
         }
         await resend.Emails.send_async(params)
