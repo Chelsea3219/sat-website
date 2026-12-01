@@ -5,12 +5,12 @@ import themePlugin from "@fullcalendar/react/themes/monarch";
 
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/monarch/theme.css";
-import "@fullcalendar/react/themes/monarch/palettes/purple.css";
-import type { DateSelectInfo } from "@fullcalendar/react";
 
-import { TutoringSessions, SessionInfo, SelectedDatesInfo, EventMethods, StatusProps} from "@/types/appointments";
+import styles from "@/css/calendar-palette.css"
+
+import { TutoringSessions, SessionInfo, SelectedDatesInfo, EventMethods, StatusProps, TimeSlotOption} from "@/types/appointments";
 import { formatShortName } from "@/utils/formatting/renderFormattedText";
-import ScheduleSessionMenu from "@/components/practice/ScheduleSessionMenu";
+import ScheduleSessionMenu from "@/components/practice/homepage/ScheduleSessionMenu";
 import { businessHours } from "@/utils/business";
 import { colorMap } from "@/utils/formatting/renderColor";
 
@@ -19,11 +19,10 @@ type Props = {
     todayString: string   
     timezone: string 
     sessions: TutoringSessions[]
-    onRefresh?: () => Promise<void>
+    selectedDaySlots: TimeSlotOption[]
     isAdmin: boolean
 
     selectedDatesInfo: SelectedDatesInfo[]
-    timeSlots: string[]
 
     sessionInfo: SessionInfo | null
     fieldChange: <K extends keyof SessionInfo>(field: K, value: SessionInfo[K]) => void
@@ -33,9 +32,8 @@ type Props = {
 
 
 export default function AppointmentScheduler({
-    todayString, timezone, sessions, isAdmin, selectedDatesInfo, timeSlots, eventMethods, sessionInfo, fieldChange, statusProps}: Props) {
+    todayString, timezone, sessions, selectedDaySlots, isAdmin, selectedDatesInfo, eventMethods, sessionInfo, fieldChange, statusProps}: Props) {
 
-    // TODO add more variations when you add rescheduled, pending, and confirmed to the status
     const calendarEvents = sessions.map(session => {
         const status = String(session.status ?? "").trim().toUpperCase();
         const color = colorMap[status] ?? "#000000";
@@ -62,7 +60,7 @@ export default function AppointmentScheduler({
 
     return (
         <>
-            <div className="calendar-container relative">
+            <div className={`${styles.calendarContainer} calendar-container relative`}>
 
                 <FullCalendar
                     timeZone={timezone}
@@ -102,7 +100,7 @@ export default function AppointmentScheduler({
                         isAdmin={isAdmin}
                         statusProps={statusProps}
                         selectedDatesInfo={selectedDatesInfo}
-                        timeSlots={timeSlots}
+                        selectedDaySlots={selectedDaySlots}
                         sessionInfo={sessionInfo}
                         fieldChange={fieldChange}
                         onClose={eventMethods.handleClose}
