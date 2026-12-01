@@ -1,7 +1,7 @@
 "use client"
 
 import "@/css/tab-window.css"
-import AppointmentScheduler from "../practice/AppointmentScheduler"
+import AppointmentScheduler from "../practice/homepage/AppointmentScheduler"
 import {useUserInformationContext} from "@/contexts/StudentInformationContext"
 import useAppointmentScheduler from "@/hooks/dashboard/useAppointmentScheduler"
 import { Calendar1, ShoppingCart, Laptop} from "lucide-react"
@@ -13,12 +13,12 @@ import CircleLoadingAnimation from "../ui/loading-animation/circleLoadingAnimati
 
 export default function PracticeHomepage() {
 
-    const {todayString, timezone, sessions, pendingEvent, selectedDatesInfo, timeSlots, sessionInfo, fieldChange, eventMethods, statusProps} = useAppointmentScheduler()
-
+    const {todayString, timezone, sessions, selectedDaySlots, selectedDatesInfo, sessionInfo, fieldChange, eventMethods, statusProps} = useAppointmentScheduler()
 
     const {studentInfo, studentAccess, isFetched, isAdmin} = useUserInformationContext()   
     if (!studentInfo || !studentAccess) return
-    const availableCredits = (studentAccess?.credits_remaining??0) - (studentAccess?.credits_reserved??0)
+
+    const availableCredits = eventMethods.apiResponse ? eventMethods.apiResponse.available_credits : (studentAccess?.credits_remaining??0) - (studentAccess?.credits_reserved??0)
 
     const cardClass = 'border-2 rounded-lg p-1'
 
@@ -28,16 +28,6 @@ export default function PracticeHomepage() {
             {(!statusProps.isLoading || !isFetched) 
                 ? 
                     <div className="space-y-4">
-                        Progress/ To Do List / Subtopic Mastery ?
-                        <p>To Do List</p>
-                        <p>Schedule or Purchase Sessions </p>
-
-                        {/* Subtopic Mastery */}
-                        <div className={`border-secondary bg-secondary/40 ${cardClass}`}>
-                            <div className="bg-white rounded-md p-2">
-
-                            </div>
-                        </div>
 
                         {/* Calender to book sessions */}
                         {studentAccess?.can_book && 
@@ -46,7 +36,7 @@ export default function PracticeHomepage() {
                                     todayString = {todayString}
                                     timezone={timezone}
                                     selectedDatesInfo={selectedDatesInfo ?? null}
-                                    timeSlots={timeSlots}
+                                    selectedDaySlots={selectedDaySlots}
                                     sessionInfo={sessionInfo}
                                     fieldChange={fieldChange}
                                     sessions={sessions} 
