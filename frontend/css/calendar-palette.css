@@ -1,0 +1,110 @@
+:root {
+    /* PrepForward primary */
+    --fc-monarch-primary: #6256e3;
+    --fc-monarch-primary-foreground: #ffffff;
+    --fc-monarch-primary-over: #7469e8;
+    --fc-monarch-primary-down: #8176ec;
+
+    /* PrepForward secondary */
+    --fc-monarch-secondary: #d6dbf5;
+    --fc-monarch-secondary-foreground: #27225b;
+    --fc-monarch-secondary-over: #c8cdf0;
+    --fc-monarch-secondary-down: #b9c0eb;
+
+    /* PrepForward accent - orange */
+    --fc-monarch-tertiary: #A99FF5;
+    --fc-monarch-tertiary-foreground: #27225b;
+    --fc-monarch-tertiary-over: #f7ad2f;
+    --fc-monarch-tertiary-down: #f8ba4f;
+
+    /* Calendar content */
+    --fc-monarch-event: var(--fc-monarch-primary);
+    --fc-monarch-event-contrast: var(--fc-monarch-primary-foreground);
+    --fc-monarch-highlight: #d6dbf580;
+    --fc-monarch-now: #f59e0b;
+
+    /* Controls */
+    --fc-monarch-selected: #6864a0;
+    --fc-monarch-selected-foreground: #ffffff;
+    --fc-monarch-selected-over: #7773ad;
+    --fc-monarch-selected-down: #8581b9;
+    --fc-monarch-outline: #f59e0b;
+
+    /* Popover */
+    --fc-monarch-popover: var(--fc-monarch-background);
+    --fc-monarch-popover-foreground: var(--fc-monarch-foreground);
+
+    /* Neutral backgrounds */
+    --fc-monarch-background: #ffffff;
+    --fc-monarch-faint: #27225b0d;
+    --fc-monarch-muted: #27225b14;
+    --fc-monarch-strong: #27225b33;
+    --fc-monarch-stronger: #27225b45;
+    --fc-monarch-strongest: #27225b59;
+
+    /* Neutral foregrounds */
+    --fc-monarch-foreground: #27225b;
+    --fc-monarch-faint-foreground: #a5a2bb;
+    --fc-monarch-muted-foreground: #6864a0;
+
+    /* Neutral borders */
+    --fc-monarch-border: #d6dbf5;
+    --fc-monarch-strong-border: #b5b8db;
+}
+
+/* PrepForward dark theme */
+@media not print {
+    [data-color-scheme="dark"] {
+        /* Primary */
+        --fc-monarch-primary: #a49bff;
+        --fc-monarch-primary-foreground: #27225b;
+        --fc-monarch-primary-over: #b1aaff;
+        --fc-monarch-primary-down: #beb8ff;
+
+        /* Secondary */
+        --fc-monarch-secondary: #39336e;
+        --fc-monarch-secondary-foreground: #e3e2ff;
+        --fc-monarch-secondary-over: #474080;
+        --fc-monarch-secondary-down: #554c91;
+
+        /* Accent */
+        --fc-monarch-tertiary: #fbbf24;
+        --fc-monarch-tertiary-foreground: #27225b;
+        --fc-monarch-tertiary-over: #fbcf50;
+        --fc-monarch-tertiary-down: #fbd96d;
+
+        /* Calendar content */
+        --fc-monarch-event: var(--fc-monarch-primary);
+        --fc-monarch-event-contrast: var(--fc-monarch-primary-foreground);
+        --fc-monarch-highlight: #6256e380;
+        --fc-monarch-now: #fbbf24;
+
+        /* Controls */
+        --fc-monarch-selected: #c0baff;
+        --fc-monarch-selected-foreground: #27225b;
+        --fc-monarch-selected-over: #c9c4ff;
+        --fc-monarch-selected-down: #d2ceff;
+        --fc-monarch-outline: #fbbf24;
+
+        /* Popover */
+        --fc-monarch-popover: #1b1831;
+        --fc-monarch-popover-foreground: #f5f3ff;
+
+        /* Neutral backgrounds */
+        --fc-monarch-background: #151326;
+        --fc-monarch-faint: #ffffff0d;
+        --fc-monarch-muted: #ffffff14;
+        --fc-monarch-strong: #ffffff33;
+        --fc-monarch-stronger: #ffffff45;
+        --fc-monarch-strongest: #ffffff59;
+
+        /* Neutral foregrounds */
+        --fc-monarch-foreground: #f5f3ff;
+        --fc-monarch-faint-foreground: #85819f;
+        --fc-monarch-muted-foreground: #b7b2e5;
+
+        /* Neutral borders */
+        --fc-monarch-border: #393451;
+        --fc-monarch-strong-border: #615a82;
+    }
+}
