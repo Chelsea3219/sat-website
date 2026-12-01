@@ -9,25 +9,71 @@
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 
-  --color-primary: #6256e3;
-  --color-primaryOne: #9189EB;
-  --color-primaryTwo: #8C59C0;
-  --color-primaryThree: #6864A0;
-  
-  --color-secondary: #d6dbf5;
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-border: var(--border);
+
+  --color-primary: var(--primary);
+  --color-primaryOne: var(--primary-light);
+  --color-primaryTwo: var(--primary-dark);
+
+  --color-secondary: var(--secondary);
   --color-secondaryOne: #C9C4F6;
+  --color-accent: var(--accent);
 
-  --color-accent: #f59e0b;
-  --color-main: #0f172a;
-  --color-muted: #6C757D;
-  --color-coolwhite:#FAFAFE;
-  --color-whiteblue: #f9f9fe;
-  --color-whiteblueOne: #f5f6fd
+  --color-main: var(--text-primary);
+  --color-muted: var(--text-secondary);
 
+  --color-coolwhite: var(--surface);
+  --color-whiteblue: var(--surface-secondary);
 }
+
+
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --surface: #FAFAFE;
+  --surface-secondary: #f5f6fd;
+  --border: #e5e5ef;
+
+  --primary: #6256e3;
+  --primary-light: #9189EB;
+  --primary-dark: #27225B;
+
+  --secondary: #d6dbf5;
+  --accent: #f59e0b;
+
+  --text-primary: #0f172a;
+  --text-secondary: #6C757D;
+  --text-muted: #9297A1;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #11101C;
+  --foreground: #F8F7FC;
+
+  --surface: #191729;
+  --surface-secondary: #211E35;
+  --border: #302B49;
+
+  --primary: #9189EB;
+  --primary-light: #A99FF5;
+  --primary-dark: #6256e3;
+
+  --secondary: #C9C4F6;
+  --accent: #F59E0B;
+
+  --text-primary: #F8F7FC;
+  --text-secondary: #B8B4C9;
+  --text-muted: #858096;
+}
+
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -35,13 +81,6 @@
     --foreground: #ededed;
   }
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
 
 body {
   background: var(--background);
@@ -85,3 +124,5 @@ body {
     font-weight: bold;
     font-size: 1.125rem;
 }
+
+
