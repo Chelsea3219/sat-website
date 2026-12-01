@@ -42,6 +42,7 @@ export const formatSessionForEditor = ( session: TutoringSessions, timezone: str
         start: startTime,
         end: endTime, 
         duration, 
-        status: session.status
+        status: session.status, 
+        meeting_link: session.meeting_link
     };
 };

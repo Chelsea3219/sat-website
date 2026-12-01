@@ -8,6 +8,7 @@ class EventInformation(BaseModel):
     start: str
     end: str
     duration: int
+    meeting_link: Optional[str] = None
     update_reason: Optional[str] = None 
 
 
@@ -39,6 +40,11 @@ class TutoringSession(BaseModel):
     status: str
     start_time: datetime
     end_time: datetime
+
+    meeting_id: str 
+    meeting_provider: str
+    meeting_link: str 
+
     created_at: datetime
     updated_at: datetime
     updated_reason: str

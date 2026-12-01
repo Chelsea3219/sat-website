@@ -17,9 +17,10 @@ class TutoringBookings(Base):
     start_time = Column(DateTime(timezone=True))
     end_time = Column(DateTime(timezone=True))
 
-    meeting_id = Column(String, nullable=False)
-    meeting_provider = Column(String, nullable=False)
-    meeting_link = Column(String, nullable=False)
+    meeting_id = Column(String, nullable=True)
+    meeting_provider = Column(String, nullable=True)
+    meeting_link = Column(String, nullable=True)
+    meeting_status = Column(String, nullable=False)
 
     created_at = Column( DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     update_reason = Column(String)

@@ -8,15 +8,26 @@ export type TutoringSessions = {
     clerk_id: string
     session_duration: number 
     credits_used: number
-    status: string
+    status: SessionStatus
+
     start_time: string 
     end_time: string 
+
+    meeting_id: string 
+    meeting_provider: string 
+    meeting_link: string
+    meeting_status: string 
+
     created_at: string 
     updated_st: string
     full_name?: string
     updateReason?: string
-    meeting_link?: string
-    
+}
+
+export type AvailableSlots = string[]
+export type CalendarProps = {
+    sessions: TutoringSessions
+    available_slots: Record<string, string>
 }
 
 export type StudentSessions = {
@@ -36,8 +47,9 @@ export type SessionInfo = {
     start: string 
     end?: string
     duration: number
+    meeting_link: string 
     updateReason?: string
-    status?: string
+    status?: SessionStatus
 }
 
 export type SelectedDatesInfo = {
@@ -70,6 +82,7 @@ export type FormattedSessionInfo = {
     end: string
     duration: number 
     updateReason?: string
+    meeting_link: string
 }
 
 
@@ -90,4 +103,10 @@ export type APIResponse = {
     status: SessionStatus
     credits_reserved: number 
     available_credits: number 
+}
+
+
+export type TimeSlotOption = {
+    value: string; // "14:00" (24-hour, used for sorting & API submission)
+    label: string; // "2:00 PM" (12-hour, displayed to the user)
 }
