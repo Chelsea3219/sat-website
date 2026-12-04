@@ -1,8 +1,12 @@
-import QuizClient from "@/components/dashboard-client/QuizClient"
+import QuizClient from "@/domains/dashboard/quiz/clients/QuizClient"
+
 
 type PageProps = {
     params: Promise<{section: string}>
 }
+
+
+
 export default async function Page({params}:PageProps) {
 
     const {section} = await params

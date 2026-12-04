@@ -1,17 +1,17 @@
 "use client"
 
 import {useState} from "react";
-import MathQuestionEditor from "@/components/admin/questions/MathQuestionEditor";
-import ReadingQuestionEditor from "@/components/admin/questions/ReadingQuestionEditor";
-import AdminHeader from "@/components/navigation/AdminHeader";
-import ErrorMessage from "@/components/ui/ErrorMessage";
-import useEditorNavigation from "@/hooks/admin/question-processing/useEditorNavigation"
-import useQuestionEditor from "@/hooks/admin/question-processing/useQuestionEditor";
-import useFileUploader from "@/hooks/admin/question-processing/useFileUploader"
-import Preview from "@/components/admin/questions/ui/Preview";
-import CircleLoadingAnimation from "@/components/ui/loading-animation/circleLoadingAnimation"; 
-import SearchBar from "@/components/admin/questions/ui/SearchBar"
-import useQuestionSearch from "@/hooks/admin/question-processing/useQuestionSearch";
+import MathQuestionEditor from "@/domains/admin/questions/clients/MathQuestionEditor";
+import ReadingQuestionEditor from "@/domains/admin/questions/clients/ReadingQuestionEditor";
+import AdminHeader from "@/domains/admin/navigation/AdminHeader";
+import ErrorMessage from "@/shared/components/ErrorMessage";
+import useEditorNavigation from "@/domains/admin/questions/hooks/useEditorNavigation"
+import useQuestionEditor from "@/domains/admin/questions/hooks/useQuestionEditor";
+import useFileUploader from "@/domains/admin/questions/hooks/useFileUploader"
+import Preview from "@/domains/admin/questions/ui/Preview";
+import CircleLoadingAnimation from "@/shared/components/ui/loading-animation/circleLoadingAnimation"; 
+import SearchBar from "@/domains/admin/questions/ui/SearchBar"
+import useQuestionSearch from "@/domains/admin/questions/hooks/useQuestionSearch";
 
 
 const buttonClass = "rounded-xl min-w-20 py-1 text-md font-semibold border-2 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer "
@@ -21,7 +21,7 @@ export default function Page () {
 
     const {search, hasSearched, questions, setQuestions, searchError, setSearchError, loading,  handleSearchChange, handleSearch} = useQuestionSearch({reviewed:false, loadOnMount: true})
 
-    const { error,setError, currentIndex, nextIndex, previousIndex, completedQuestions, saving, saveQuestion, handleSave, resetNavigation } = useEditorNavigation({questions, setQuestions})
+    const { error,setError, currentIndex, nextIndex, previousIndex, completedQuestions, saving, saveQuestion, handleSave, resetNavigation } = useEditorNavigation({questions, setQuestions, getQuestionId: (question) => question.question_id})
 
     // New search: fetch, then start navigation from the first question
     const onSearch = async () => {
@@ -31,13 +31,13 @@ export default function Page () {
     const pageError = error || searchError
     const dismissError = () => { setError(""); setSearchError("")}
 
-    const currentQuestion = questions[currentIndex] ?? null
+    const currentQuestion = questions[currentIndex]?.question ?? null
     const [uploading, setUploading] = useState(false)
     const [deleting, setDeleting] = useState(false)
     const diagramUploader = useFileUploader()
     const [preview, setPreview] = useState(false)
     
-    const { form, fieldChange, mcFieldChange, mcChangeAll, handleImageUpload, handleDeleteQuestion} = useQuestionEditor(currentQuestion)
+    const { form, fieldChange, mcFieldChange, mcChangeAll, handleImageUpload, handleDeleteQuestion} = useQuestionEditor(currentQuestion ?? null)
 
     // Open the preview without uploading anything
     const handleOpenPreview = () => {

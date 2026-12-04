@@ -1,4 +1,4 @@
-import { UserInformationProvider } from "@/contexts/StudentInformationContext"
+import { UserInformationProvider } from "@/domains/students/StudentInformationContext"
 
 
 

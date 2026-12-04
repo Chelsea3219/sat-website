@@ -1,4 +1,4 @@
-import ProgressClient from "@/components/dashboard-client/ProgressClient"
+import ProgressClient from "@/domains/dashboard/progress/ProgressClient"
 
 export default function Page() {
 
